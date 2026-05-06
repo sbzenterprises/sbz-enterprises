@@ -1,0 +1,30 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type InquiryId__217425580 = Nat;
+type Inquiry__159127206 =
+  {
+    company : Text;
+    email : Text;
+    id : InquiryId__217425580;
+    message : Text;
+    name : Text;
+    phone : Text;
+    productInterest : Text;
+    timestamp : Int
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+actor {
+  stable inquiryStore :
+    {
+      var root : Node__46230540<InquiryId__217425580, Inquiry__159127206>;
+      var size : Nat__490723111
+    };
+  stable var nextId : Nat
+};

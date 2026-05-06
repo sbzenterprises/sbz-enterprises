@@ -1,0 +1,31 @@
+type SubmitInquiryResponse = 
+ record {
+   id: InquiryId;
+   success: bool;
+ };
+type SubmitInquiryRequest = 
+ record {
+   company: text;
+   email: text;
+   message: text;
+   name: text;
+   phone: text;
+   productInterest: text;
+ };
+type InquiryId = nat;
+type Inquiry = 
+ record {
+   company: text;
+   email: text;
+   id: InquiryId;
+   message: text;
+   name: text;
+   phone: text;
+   productInterest: text;
+   timestamp: int;
+ };
+service : {
+  deleteInquiry: (id: InquiryId) -> (bool);
+  listInquiries: () -> (vec Inquiry) query;
+  submitInquiry: (req: SubmitInquiryRequest) -> (SubmitInquiryResponse);
+}
